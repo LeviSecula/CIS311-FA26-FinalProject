@@ -22,6 +22,7 @@
   --background-image-hero:
     url('../assets/images/hero-bg.jpg'),
     linear-gradient(var(--color-purple) 70%, var(--color-white) 70%);
+    --background-image-parallax: url('../assets/images/lunchbox-banner.jpg');
 
 }
 
@@ -50,4 +51,28 @@
   flex: none;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  /* Carousel scrolling and the parallax shouldn't animate for people who opt out */
+  @media (prefers-reduced-motion: reduce) {
+    [data-carousel-track] {
+      scroll-behavior: auto;
+    }
+    .bg-fixed {
+      background-attachment: scroll;
+    }
+  }
+
+  /* <dialog> is hidden by default; keep it flex-free so showModal() just works */
+  dialog:not([open]) {
+    display: none;
+  }
 }

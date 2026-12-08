@@ -59,80 +59,242 @@
  
 
   <!-- ===================== HEADER ===================== -->
-  
+  <header class="relative z-20 h-(--header-height) border-b border-white/30 bg-purple text-white">
+  <div class="mx-auto flex h-full max-w-[90rem] items-center justify-between px-4 xl:px-9">
+    <button type="button" class="xl:hidden" aria-label="Open menu">
+      <svg class="icon fill-none stroke-current stroke-2 text-2xl" aria-hidden="true"><use href="#icon-menu" /></svg>
+    </button>
+    <nav aria-label="Primary" class="hidden xl:block">
+      <ul class="flex gap-6 text-sm font-bold tracking-widest uppercase">
+        <li><a class="hover:opacity-70" href="#">Snack'n Waffles</a></li>
+        <li><a class="hover:opacity-70" href="#">Stuffed Waffles</a></li>
+        <li><a class="hover:opacity-70" href="#">Food Service</a></li>
+      </ul>
+    </nav>
+    <a class="absolute top-1 left-1/2 w-(--logo-size) -translate-x-1/2" href="/">
+      <img src="assets/images/logo-white.png" alt="Snack'n Waffles" width="400" height="400">
+    </a>
+    <a class="hidden xl:block" href="#" aria-label="Search">
+      <svg class="icon fill-none stroke-current stroke-2 text-2xl" aria-hidden="true"><use href="#icon-search" /></svg>
+    </a>
+  </div>
+</header>
+
 
   <!-- ===================== MOBILE MENU (native dialog) ===================== -->
-
+<dialog id="mobile-menu" aria-label="Menu"
+  class="m-0 h-dvh max-h-none w-full max-w-none bg-purple p-6 text-white backdrop:bg-black/50">
+  <button type="button" class="absolute top-3 left-4" aria-label="Close menu" data-menu-close>
+    <svg class="icon fill-none stroke-current stroke-2 text-2xl" aria-hidden="true"><use href="#icon-x" /></svg>
+  </button>
+  <nav aria-label="Mobile" class="pt-24">
+    <ul class="space-y-8 text-center text-lg font-bold tracking-widest uppercase">
+      <li><a href="#">Snack'n Waffles</a></li>
+      <li><a href="#">Stuffed Waffles</a></li>
+      <li><a href="#">Food Service</a></li>
+      <li><a href="#">Search</a></li>
+    </ul>
+  </nav>
+</dialog>
 
   <main id="main">
     <!-- ===================== HERO ===================== -->
-   
+   <section class="relative overflow-x-clip bg-hero bg-cover bg-bottom bg-no-repeat pt-[calc(var(--logo-size)-var(--header-height)+1rem)] pb-24 text-center text-white md:pb-40">
+  <img class="pointer-events-none absolute top-8 -left-4 hidden w-[26%] max-w-80 md:block lg:top-12"
+    src="assets/images/hero-waffle.png" alt="" width="600" height="600">
+  <img class="pointer-events-none absolute top-8 -right-2 hidden w-[26%] max-w-80 md:block lg:top-12"
+    src="assets/images/hero-pack.png" alt="" width="600" height="600">
+
+  <h1 class="font-heading text-5xl leading-none font-bold uppercase md:text-7xl">Wild<br>Blueberry!</h1>
+  <p class="mt-6 hidden font-script text-4xl leading-tight uppercase md:block">Ready to eat,<br>already sweet!</p>
+</section>
 
     <!-- ===================== PRODUCT ===================== -->
-    
+     <section class="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-2 lg:items-center">
+      <!-- Left: gallery -->
+      <div class="min-w-0" data-carousel>
+        <ul class="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-none" data-carousel-track
+          tabindex="0" aria-label="Product photos">
+          <li class="flex-none basis-full snap-center"><img class="aspect-square w-full object-cover"
+              src="assets/images/gallery-1.png" alt="Box of Wild Blueberry Snack'n Waffles" width="800" height="800"></li>
+          <li class="flex-none basis-full snap-center"><img class="aspect-square w-full object-cover"
+              src="assets/images/gallery-2.png" alt="Single wrapped Wild Blueberry waffle" width="800" height="800" loading="lazy"></li>
+          <li class="flex-none basis-full snap-center"><img class="aspect-square w-full object-cover"
+              src="assets/images/gallery-3.jpg" alt="Wrapped waffle packed in a lunch box with fruit" width="800" height="800" loading="lazy"></li>
+          <li class="flex-none basis-full snap-center"><img class="aspect-square w-full object-cover"
+              src="assets/images/gallery-4.jpg" alt="Box of waffles on a kitchen counter" width="800" height="800" loading="lazy"></li>
+          <li class="flex-none basis-full snap-center"><img class="aspect-square w-full object-cover"
+              src="assets/images/gallery-5.jpg" alt="Wild Blueberry waffles falling through the air" width="800" height="800" loading="lazy"></li>
+        </ul>
+
+        <!-- Desktop: arrows + thumbnails -->
+        <div class="mt-1.5 hidden items-center gap-2 md:flex">
+          <button type="button" data-carousel-prev aria-label="Previous photo"
+            class="grid size-9 flex-none place-items-center rounded-full text-xl text-purple transition-opacity hover:bg-purple/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-dark disabled:pointer-events-none disabled:opacity-30">
+            <svg class="icon rotate-180 fill-none stroke-current stroke-2" aria-hidden="true"><use href="#icon-chevron-right" /></svg>
+          </button>
+
+          <ul class="grid min-w-0 flex-1 grid-cols-5 gap-1.5">
+            <li><button class="block w-full outline-3 -outline-offset-3 outline-transparent transition-[outline-color] duration-200 focus-visible:outline-purple-dark aria-[current=true]:outline-focus"
+                type="button" data-carousel-go="0" aria-label="Show photo 1"><img class="aspect-square w-full object-cover" src="assets/images/gallery-1-thumb.png" alt="" width="240" height="240"></button></li>
+            <li><button class="block w-full outline-3 -outline-offset-3 outline-transparent transition-[outline-color] duration-200 focus-visible:outline-purple-dark aria-[current=true]:outline-focus"
+                type="button" data-carousel-go="1" aria-label="Show photo 2"><img class="aspect-square w-full object-cover" src="assets/images/gallery-2-thumb.png" alt="" width="240" height="240"></button></li>
+            <li><button class="block w-full outline-3 -outline-offset-3 outline-transparent transition-[outline-color] duration-200 focus-visible:outline-purple-dark aria-[current=true]:outline-focus"
+                type="button" data-carousel-go="2" aria-label="Show photo 3"><img class="aspect-square w-full object-cover" src="assets/images/gallery-3-thumb.jpg" alt="" width="240" height="240"></button></li>
+            <li><button class="block w-full outline-3 -outline-offset-3 outline-transparent transition-[outline-color] duration-200 focus-visible:outline-purple-dark aria-[current=true]:outline-focus"
+                type="button" data-carousel-go="3" aria-label="Show photo 4"><img class="aspect-square w-full object-cover" src="assets/images/gallery-4-thumb.jpg" alt="" width="240" height="240"></button></li>
+            <li><button class="block w-full outline-3 -outline-offset-3 outline-transparent transition-[outline-color] duration-200 focus-visible:outline-purple-dark aria-[current=true]:outline-focus"
+                type="button" data-carousel-go="4" aria-label="Show photo 5"><img class="aspect-square w-full object-cover" src="assets/images/gallery-5-thumb.jpg" alt="" width="240" height="240"></button></li>
+          </ul>
+
+          <button type="button" data-carousel-next aria-label="Next photo"
+            class="grid size-9 flex-none place-items-center rounded-full text-xl text-purple transition-opacity hover:bg-purple/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-dark disabled:pointer-events-none disabled:opacity-30">
+            <svg class="icon fill-none stroke-current stroke-2" aria-hidden="true"><use href="#icon-chevron-right" /></svg>
+          </button>
+        </div>
+
+        <!-- Mobile: dots -->
+        <ul class="mt-6 flex justify-center gap-3 md:hidden">
+          <li><button type="button" data-carousel-go="0" aria-label="Show photo 1" class="block size-2.5 rounded-full bg-ink/30 aria-[current=true]:bg-ink"></button></li>
+          <li><button type="button" data-carousel-go="1" aria-label="Show photo 2" class="block size-2.5 rounded-full bg-ink/30 aria-[current=true]:bg-ink"></button></li>
+          <li><button type="button" data-carousel-go="2" aria-label="Show photo 3" class="block size-2.5 rounded-full bg-ink/30 aria-[current=true]:bg-ink"></button></li>
+          <li><button type="button" data-carousel-go="3" aria-label="Show photo 4" class="block size-2.5 rounded-full bg-ink/30 aria-[current=true]:bg-ink"></button></li>
+          <li><button type="button" data-carousel-go="4" aria-label="Show photo 5" class="block size-2.5 rounded-full bg-ink/30 aria-[current=true]:bg-ink"></button></li>
+        </ul>
+      </div>
+
+
+
+      <!-- right -->
+      <div>
+        <div class="text-center lg:text-left">
+  <h2 class="font-heading text-4xl font-bold text-purple lg:text-5xl">Wild Blueberry!</h2>
+  <p class="mt-4 text-left">Phenomenal flavor, straight out of the freezer! Snack'n Waffles are ready to eat, already sweet making them the perfect breakfast, lunch and snack, no matter how much else you have on your plate!</p>
+
+  <ul class="my-6 list-[circle] space-y-2 pl-10 text-left text-sm">
+    <li>6 individually wrapped Snack'n Waffles per box</li>
+    <li>42% less sugar than waffles with syrup</li>
+    <li>5g of protein</li>
+    <li>Made in a nut free facility</li>
+    <li>No artificial flavors, preservatives or colors added</li>
+    <li>No high fructose corn syrup</li>
+  </ul>
+
+  <details class="group border-b border-line text-left">
+    <summary class="flex cursor-pointer list-none items-center justify-between py-3 font-bold tracking-wide uppercase [&::-webkit-details-marker]:hidden">
+      Ingredients
+      <svg class="icon fill-none stroke-current stroke-2 transition-transform group-open:rotate-90" aria-hidden="true"><use href="#icon-chevron-right" /></svg>
+    </summary>
+    <p class="pb-4 text-sm">Organic Whole Wheat Flour, Enriched Wheat Flour, Beet Sugar, Whole Eggs, Palm Fruit Oil RSPO*, Non-Fat Milk, Blueberry Pieces, Yeast, Butter, Salt, Wheat Protein, Natural Flavor, Enzymes. CONTAINS: MILK, EGG, AND WHEAT.</p>
+  </details>
+
+  <details class="group border-b border-line text-left">
+    <summary class="flex cursor-pointer list-none items-center justify-between py-3 font-bold tracking-wide uppercase [&::-webkit-details-marker]:hidden">
+      Nutrition
+      <svg class="icon fill-none stroke-current stroke-2 transition-transform group-open:rotate-90" aria-hidden="true"><use href="#icon-chevron-right" /></svg>
+    </summary>
+    <p class="pb-4 text-sm">Serving size 1 waffle (55g) · 200 calories · 8g fat · 30g carbs · 12g sugars · 5g protein</p>
+  </details>
+</div>
+
+      </div>
+    </section>
 
     <!-- ===================== PARALLAX BANNER ===================== -->
    
-
+<section class="hidden h-80 bg-parallax bg-cover bg-center bg-no-repeat md:block md:bg-fixed lg:h-[26rem]" role="img" aria-label="Wrapped waffle in a yellow lunch box with fruit"></section>
 
     <!-- ===================== MORE FLAVORS ===================== -->
  
+    <section class="mx-auto max-w-6xl px-4 py-16 text-center md:py-20">
+  <h2 class="font-heading text-2xl font-bold tracking-wide text-purple uppercase">More flavors to love</h2>
+  <ul class="mt-10 grid gap-10 md:grid-cols-2">
+    <li>
+      <a class="block transition-transform duration-200 hover:scale-105 focus-visible:scale-105" href="#">
+        <img class="mx-auto w-full max-w-md" src="assets/images/flavor-buttery-maple-box.png"
+          alt="Box of Buttery Maple Snack'n Waffles" width="600" height="400" loading="lazy">
+      </a>
+    </li>
+    <li>
+      <a class="block transition-transform duration-200 hover:scale-105 focus-visible:scale-105" href="#">
+        <img class="mx-auto w-full max-w-md" src="assets/images/flavor-sweet-cinnamon-box.png"
+          alt="Box of Sweet Cinnamon Snack'n Waffles" width="600" height="400" loading="lazy">
+      </a>
+    </li>
+  </ul>
+</section>
 
     <!-- ===================== TESTIMONIALS ===================== -->
     
+    <section class="bg-yellow py-16 md:py-24" aria-label="Customer reviews">
+  <div class="mx-auto max-w-2xl px-4" data-carousel>
+    <ul class="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-none"
+      data-carousel-track tabindex="0" aria-label="Reviews">
+      <!-- Repeat this <li> per review. Only the first is from your design; replace the others with real quotes. -->
+      <li class="flex-none basis-full snap-center">
+        <figure class="flex h-full flex-col items-center justify-center rounded-4xl bg-white px-6 py-10 text-center md:rounded-[3.5rem] md:px-12 md:py-14">
+          <div class="flex gap-1 text-lg text-purple" role="img" aria-label="5 out of 5 stars">
+            <svg class="icon fill-current" aria-hidden="true"><use href="#icon-star" /></svg>
+            <svg class="icon fill-current" aria-hidden="true"><use href="#icon-star" /></svg>
+            <svg class="icon fill-current" aria-hidden="true"><use href="#icon-star" /></svg>
+            <svg class="icon fill-current" aria-hidden="true"><use href="#icon-star" /></svg>
+            <svg class="icon fill-current" aria-hidden="true"><use href="#icon-star" /></svg>
+          </div>
+          <blockquote class="mt-5 font-quote text-ink-soft">“Your wild blueberry waffles are delicious!”</blockquote>
+          <figcaption class="mt-5 text-sm font-bold tracking-wide uppercase">Diane, IL</figcaption>
+        </figure>
+      </li>
+      <!-- <li> 2, 3, 4 … -->
+    </ul>
+    <ul class="mt-8 flex justify-center gap-1.5">
+      <li><button type="button" data-carousel-go="0" aria-label="Show review 1" class="block h-1 w-6 bg-black/25 aria-[current=true]:bg-black"></button></li>
+      <li><button type="button" data-carousel-go="1" aria-label="Show review 2" class="block h-1 w-6 bg-black/25 aria-[current=true]:bg-black"></button></li>
+      <li><button type="button" data-carousel-go="2" aria-label="Show review 3" class="block h-1 w-6 bg-black/25 aria-[current=true]:bg-black"></button></li>
+      <li><button type="button" data-carousel-go="3" aria-label="Show review 4" class="block h-1 w-6 bg-black/25 aria-[current=true]:bg-black"></button></li>
+    </ul>
+  </div>
+</section>
+
   </main>
 
   <!-- ===================== FOOTER ===================== -->
-  <footer class="">
-    
+  <footer class="bg-purple px-4 pt-14 pb-10 text-center text-white">
+  <div class="mx-auto max-w-xl">
+    <h2 class="font-heading text-xl font-bold tracking-widest uppercase">Stay in touch</h2>
+    <form class="mt-5 space-y-3" action="#" method="post">
+      <label class="sr-only" for="email">Email address</label>
+      <input id="email" name="email" type="email" required placeholder="enter your email" autocomplete="email"
+        class="w-full rounded-full border border-white bg-transparent px-4 py-1.5 text-sm text-white placeholder:text-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+      <button type="submit"
+        class="w-full rounded-full bg-orange px-4 py-2 text-xs font-bold tracking-[0.3em] uppercase hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        Subscribe
+      </button>
+    </form>
+  </div>
 
-    <nav aria-label="Footer">
-      <ul>
-        <li><a class="hover:opacity-70" href="#">Snack'n Waffles</a></li>
-        <li><a class="hover:opacity-70" href="#">Stuffed</a></li>
-        <li><a class="hover:opacity-70" href="#">Find us</a></li>
-        <li><a class="hover:opacity-70" href="#">Food service</a></li>
-        <li><a class="hover:opacity-70" href="#">About us</a></li>
-        <li><a class="hover:opacity-70" href="#">FAQ</a></li>
-        <li><a class="hover:opacity-70" href="#">Contact</a></li>
-      </ul>
-    </nav>
-
-    <img class="" src="assets/images/logo-white.png" alt="Snack'n Waffles" width="400" height="400"
-      loading="lazy">
-
-    <ul class="">
-      <li>
-        <a class="" href="https://www.instagram.com/snacknwaffles/" target="_blank"
-          rel="noopener">
-          <svg class="icon fill-current" aria-hidden="true">
-            <use href="#icon-instagram" />
-          </svg>
-        </a>
-      </li>
-      <li>
-        <a class="" href="https://www.facebook.com/SnacknWafflesOfficial" target="_blank"
-          rel="noopener">
-          <svg class="icon fill-current" aria-hidden="true">
-            <use href="#icon-facebook" />
-          </svg>
-        </a>
-      </li>
-      <li>
-        <a class=""" href="https://www.tiktok.com/@snacknwaffles" target="_blank"
-          rel="noopener">
-          <svg class="icon fill-current" aria-hidden="true">
-            <use href="#icon-tiktok" />
-          </svg>
-        </a>
-      </li>
+  <nav aria-label="Footer" class="mx-auto mt-14 max-w-5xl">
+    <ul class="flex flex-col gap-6 font-heading text-lg font-bold tracking-widest uppercase md:flex-row md:flex-wrap md:justify-center md:gap-x-12 md:gap-y-4 md:text-base">
+      <li><a class="hover:opacity-70" href="#">Snack'n Waffles</a></li>
+      <li><a class="hover:opacity-70" href="#">Stuffed</a></li>
+      <li><a class="hover:opacity-70" href="#">Find us</a></li>
+      <li><a class="hover:opacity-70" href="#">Food service</a></li>
+      <li><a class="hover:opacity-70" href="#">About us</a></li>
+      <li><a class="hover:opacity-70" href="#">FAQ</a></li>
+      <li><a class="hover:opacity-70" href="#">Contact</a></li>
     </ul>
+  </nav>
 
-    <p class="">Stuffed Snack'n Waffles: Protected by U.S. Patent US 11,910,799 &amp; other pending patent
-      applications.</p>
-    <p class="">&copy; Snack'n Waffles <span
-        data-year>2026</span></p>
-  </footer>
+  <img class="mx-auto mt-12 w-24" src="assets/images/logo-white.png" alt="Snack'n Waffles" width="400" height="400" loading="lazy">
+
+  <ul class="mt-6 flex justify-center gap-5 text-4xl">
+    <li><a class="block hover:opacity-70" href="https://www.instagram.com/snacknwaffles/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon fill-current" aria-hidden="true"><use href="#icon-instagram" /></svg></a></li>
+    <li><a class="block hover:opacity-70" href="https://www.facebook.com/SnacknWafflesOfficial" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon fill-current" aria-hidden="true"><use href="#icon-facebook" /></svg></a></li>
+    <li><a class="block hover:opacity-70" href="https://www.tiktok.com/@snacknwaffles" target="_blank" rel="noopener" aria-label="TikTok"><svg class="icon fill-current" aria-hidden="true"><use href="#icon-tiktok" /></svg></a></li>
+  </ul>
+
+  <p class="mx-auto mt-5 max-w-md text-xs">Stuffed Snack'n Waffles: Protected by U.S. Patent US 11,910,799 &amp; other pending patent applications.</p>
+  <p class="mt-8 text-xs font-bold tracking-wide uppercase">&copy; Snack'n Waffles <span data-year>2026</span></p>
+</footer>
 </body>
 
 </html>
