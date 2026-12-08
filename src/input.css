@@ -14,11 +14,6 @@
   --font-script: 'Just Another Hand', cursive;
   --font-body: 'Lato', sans-serif;
   --font-quote: 'Open Sans', sans-serif;
-
-  /* --background-image-* tokens become bg-* utilities: this one is bg-hero.
-     The gradient layer is the fallback under the photo (purple, then white
-     where the wave ends) and hides any sub-pixel gap along the bottom edge.
-     The path is relative to the BUILT file, dist/output.css. */
   --background-image-hero:
     url('../assets/images/hero-bg.jpg'),
     linear-gradient(var(--color-purple) 70%, var(--color-white) 70%);
@@ -27,16 +22,10 @@
 }
 
 
-/* --------------------------------------------------------------------------
-   2. Base layer — element defaults that would be noisy as utilities
-   -------------------------------------------------------------------------- */
 @layer base {
   :root {
-    /* Layout values that change at a breakpoint and are reused in calc(). */
     --header-height: 2.75rem;
     --logo-size: 10.5rem;
-
-    /* 80rem is Tailwind's xl breakpoint: where the full nav bar appears. */
     @media (width >= 80rem) {
       --header-height: 5.875rem;
       --logo-size: 11.25rem;
@@ -61,7 +50,6 @@
 }
 
 @layer base {
-  /* Carousel scrolling and the parallax shouldn't animate for people who opt out */
   @media (prefers-reduced-motion: reduce) {
     [data-carousel-track] {
       scroll-behavior: auto;
@@ -71,7 +59,6 @@
     }
   }
 
-  /* <dialog> is hidden by default; keep it flex-free so showModal() just works */
   dialog:not([open]) {
     display: none;
   }
